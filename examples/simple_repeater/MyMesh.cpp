@@ -1558,7 +1558,6 @@ MyMesh::MyMesh(mesh::MainBoard &board, mesh::Radio &radio, mesh::MillisecondCloc
   _prefs.flood_max = 64;
   _prefs.flood_max_unscoped = 64;
   _prefs.flood_max_advert = 8;
-  _prefs.flood_max_data = 64;
   _prefs.interference_threshold = 0; // disabled
   _prefs.advert_jail = 12; // 12 hours
   _prefs.flood_path_max = DEFAULT_FLOOD_PATH_MAX; // default 12

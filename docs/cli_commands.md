@@ -779,7 +779,7 @@ adverts running, set an explicit value in the 60-240 range.
 **Parameters:**
 - `value`: Maximum flood hop count (0-64) for a group data (GRP_DATA) packet
 
-**Default:** `64`
+**Default:** `8`
 
 **Note:** `0` blocks group data packets entirely at this repeater; `64` is effectively unlimited. Applies to group datagrams only — group text messages (GRP_TXT) are not affected.
 

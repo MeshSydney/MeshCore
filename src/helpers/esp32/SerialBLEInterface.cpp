@@ -36,7 +36,9 @@ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code
   sec.setStaticPIN(pin_code);
   sec.setAuthenticationMode(ESP_LE_AUTH_REQ_SC_MITM_BOND);
 
-  //BLEDevice::setPower(ESP_PWR_LVL_N8);
+#if defined(HELTEC_LORA_V4) && defined(HELTEC_V4_BLE_MAX_TX_POWER)
+  BLEDevice::setPower(ESP_PWR_LVL_P20, ESP_BLE_PWR_TYPE_DEFAULT);
+#endif
 
   // Create the BLE Server
   pServer = BLEDevice::createServer();
