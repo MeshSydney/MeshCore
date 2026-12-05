@@ -6,6 +6,7 @@ This document provides an overview of CLI commands that can be sent to MeshCore 
 
 - [Operational](#operational)
 - [Neighbors](#neighbors-repeater-only)
+- [Posts](#posts-room-server-only)
 - [Statistics](#statistics)
 - [Logging](#logging)
 - [Information](#info)
@@ -131,6 +132,19 @@ This document provides an overview of CLI commands that can be sent to MeshCore 
 
 ---
 
+## Posts (Room Server Only)
+
+### Post a message as the room server
+**Usage:**
+- `room.post <message>`
+
+**Parameters:**
+- `message`: The text of the post
+
+**Note:** The post is stored and pushed to logged-in clients like a client's post, with the room server as its author.
+
+---
+
 ## Statistics
 
 ### Clear Stats
@@ -229,6 +243,10 @@ Flags stay set until the node reboots or `clear stats` is run.
 
 **Note:** Requires reboot to apply
 
+**Notes:** These settings control the setup of the radio parameters.
+Refer to the node's manual for the correct settings to use.
+**Setting a value too high or too low may violate the laws in your country.**
+
 ---
 
 #### View or change this node's transmit power
@@ -243,7 +261,9 @@ Flags stay set until the node reboots or `clear stats` is run.
 
 **Default:** Varies by board
 
-**Notes:** This setting only controls the power level of the LoRa chip. Some nodes have an additional power amplifier stage which increases the total output. Refer to the node's manual for the correct setting to use. **Setting a value too high may violate the laws in your country.**
+**Notes:** This setting only controls the power level of the LoRa chip. Some nodes have an additional power amplifier stage which increases the total output.
+Refer to the node's manual for the correct setting to use.
+**Setting a value too high may violate the laws in your country.**
 
 ---
 
@@ -257,6 +277,10 @@ Flags stay set until the node reboots or `clear stats` is run.
 - `sf`: Spreading factor (5-12)
 - `cr`: Coding rate (5-8)
 - `timeout_mins`: Duration in minutes (must be > 0)
+
+**Notes:** These settings control the setup of the radio parameters.
+Refer to the node's manual for the correct settings to use.
+**Setting a value too high or too low may violate the laws in your country.**
 
 **Note:** This is not saved to preferences and will clear on reboot
 
@@ -411,6 +435,23 @@ Flags stay set until the node reboots or `clear stats` is run.
 **Set by build flag:** `ROOM_PASSWORD` (Room Server only)
 
 **Default:** `<blank>`
+
+---
+
+#### View or change this node's read-only password
+**Usage:**
+- `get ro.password`
+- `set ro.password <password>`
+- `set ro.password` (clears it)
+
+**Parameters:**
+- `password`: Read-only password, must differ from the admin and guest passwords
+
+**Default:** `<blank>` (read-only logins disabled)
+
+**Note:** Repeater and Sensor only. Logins with this password get the read-only role (full telemetry, subscriptions) but are not saved to the ACL, so changing it revokes access after the next reboot. On a sensor, location is withheld from these logins.
+
+**Note:** On a sensor, a blank guest password disables guest logins.
 
 ---
 
@@ -588,6 +629,9 @@ Flags stay set until the node reboots or `clear stats` is run.
 - `set dutycycle 1` — 1% duty cycle (strictest EU requirement)
 
 > **Note:** Added in firmware v1.15.0
+
+**Notes:** Refer to the node's manual for the correct settings to use.
+**Setting a value too high may violate the laws in your country.**
 
 ---
 
