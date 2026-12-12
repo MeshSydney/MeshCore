@@ -1,0 +1,19 @@
+{
+  "name": "Melopero RV3028",
+  "version": "1.2.0",
+  "description": "A driver library for the RV3028 rtc (local fork with ESP32 Arduino core 3.x overload fix).",
+  "keywords": "rtc, rv3028, i2c, clock, alarm",
+  "authors": [
+    {
+      "name": "Melopero Electronics",
+      "url": "https://github.com/melopero/Melopero_RV-3028_Arduino_Library"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/melopero/Melopero_RV-3028_Arduino_Library.git"
+  },
+  "license": "MIT",
+  "frameworks": ["arduino"],
+  "platforms": "*"
+}
